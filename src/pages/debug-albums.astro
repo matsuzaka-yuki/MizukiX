@@ -1,0 +1,10 @@
+---
+import { scanAlbums } from "../utils/album-scanner";
+
+const albums = await scanAlbums();
+---
+
+<h1>Debug Albums</h1>
+<p>Albums array length: {albums?.length || 0}</p>
+<p>Albums is array: {Array.isArray(albums) ? 'true' : 'false'}</p>
+<pre>{JSON.stringify(albums, null, 2)}</pre>

@@ -1,0 +1,7 @@
+---
+import { scanAlbums } from "../utils/album-scanner";
+
+const albums = await scanAlbums();
+---
+
+<pre>{JSON.stringify(albums, null, 2)}</pre>

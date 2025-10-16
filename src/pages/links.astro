@@ -1,0 +1,122 @@
+---
+import Main from "../layouts/MainLayout.astro";
+import { i18n } from "../locales/translation";
+import key from "../locales/keys";
+
+interface FriendLink {
+  name: string;
+  url: string;
+  description?: string;
+  avatar?: string;
+}
+
+// 友情链接数据
+const friendLinks: FriendLink[] = [
+  {
+    name: "Astro",
+    url: "https://astro.build/",
+    description: "The web framework for content-driven websites",
+    avatar: "https://astro.build/favicon.svg"
+  },
+  {
+    name: "MizukiX Template",
+    url: "https://github.com/matsuzaka-yuki/MizukiX",
+    description: "A beautiful and simple Astro blog template",
+    avatar: "https://s2.loli.net/2025/01/25/FPpTrQSezM8ivbl.webp"
+  }
+];
+---
+
+<Main title={i18n(key.pages_links_title)} subTitle={i18n(key.pages_links_subtitle)}>
+  <div class="links-wrapper">
+    <div class="links">
+      <div class="space-y-8">
+        <div class="w-full space-y-4">
+          <!-- 页面标题 -->
+          <header class="mb-8 onload-animation">
+            <h1 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 flex flex-row items-center">
+              <span class="relative pl-4">
+                {i18n(key.pages_links_title)}
+                <span class="absolute left-0 top-1/2 transform -translate-y-1/2 w-1 h-6 bg-purple-500 rounded-full"></span>
+              </span>
+            </h1>
+            <p class="text-neutral-600 dark:text-neutral-400 onload-animation">
+              {i18n(key.pages_links_subtitle)}
+            </p>
+          </header>
+          
+          <div class="links-grid">
+            {
+              friendLinks.map((link) => (
+                <a href={link.url} target="_blank" rel="noopener noreferrer" class="link-card">
+                  <div class="link-content">
+                    {link.avatar && (
+                      <img src={link.avatar} alt={link.name} class="link-avatar" />
+                    )}
+                    <div class="link-info">
+                      <h3 class="link-name">{link.name}</h3>
+                      {link.description && (
+                        <p class="link-description">{link.description}</p>
+                      )}
+                    </div>
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Main>
+
+<style>
+  .links-wrapper {
+    @apply mx-3 rounded-2xl bg-[var(--card-color)] px-5 py-6 lg:mx-0 lg:px-10 lg:py-9;
+  }
+  
+  .links {
+    @apply flex flex-col;
+  }
+  
+  .page-header {
+    @apply mb-10 text-center;
+  }
+  
+  .page-header h1 {
+    @apply mb-4 text-3xl font-bold text-[var(--primary-color)];
+  }
+  
+  .subtitle {
+    @apply text-[var(--text-color-lighten)];
+  }
+  
+  .links-grid {
+    @apply mb-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3;
+  }
+  
+  .link-card {
+    @apply rounded-xl border border-[var(--border-color)] p-5 transition-all duration-300;
+    @apply hover:border-[var(--primary-color)] hover:shadow-lg;
+  }
+  
+  .link-content {
+    @apply flex items-center space-x-4;
+  }
+  
+  .link-avatar {
+    @apply h-12 w-12 rounded-full object-cover;
+  }
+  
+  .link-info {
+    @apply flex-1;
+  }
+  
+  .link-name {
+    @apply mb-1 text-lg font-semibold text-[var(--text-color)];
+  }
+  
+  .link-description {
+    @apply text-sm text-[var(--text-color-lighten)];
+  }
+</style>

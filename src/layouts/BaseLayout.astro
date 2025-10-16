@@ -1,0 +1,17 @@
+---
+import MizukixConfig from "../../mizukix.config";
+import BaseHead from "../components/BaseHead.astro";
+---
+
+<html lang={MizukixConfig.locale}>
+  <BaseHead />
+  <body class="overflow-y-hidden">
+    <slot />
+  </body>
+</html>
+
+<style>
+  body {
+    @apply bg-[var(--background-color)];
+  }
+</style>

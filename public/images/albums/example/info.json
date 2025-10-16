@@ -1,0 +1,11 @@
+{
+  "title": "风景摄影集",
+  "description": "收集了我在旅行中拍摄的美丽风景照片",
+  "date": "2025-01-15",
+  "location": "世界各地",
+  "tags": ["风景", "旅行", "自然"],
+  "layout": "masonry",
+  "columns": 3,
+  "hidden": false,
+  "mode": "local"
+}
