@@ -11,7 +11,6 @@
 A beautiful and simple Astro blog template based on the original Mizuki theme, featuring albums, enhanced internationalization, and modern design.
 
 [**🖥️ Live Demo**](https://mizukix.mysqil.com/)
-[**📝 Documentation**](https://docs.mizuki.mysqil.com/)
 
 🌏 README Languages
 [**English**](./README.md) /

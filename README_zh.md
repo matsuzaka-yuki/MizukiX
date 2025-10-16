@@ -11,7 +11,6 @@
 一个基于原始Mizuki主题的风格构建的精美简洁的Astro博客模板，具有相册功能、增强的国际化支持和现代化设计。
 
 [**🖥️ 在线演示**](https://mizukix.mysqil.com/)
-[**📝 用户文档**](https://docs.mizuki.mysqil.com/)
 
 🌏 README 语言
 [**English**](./README.md) /
